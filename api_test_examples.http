@@ -1,0 +1,92 @@
+### Real Estate API Test Examples
+### You can use these with tools like Postman, Insomnia, or VS Code REST Client
+
+### Health Check
+GET http://localhost:8000/api/health
+
+###
+
+### Get all properties (with pagination)
+GET http://localhost:8000/api/properties
+
+###
+
+### Get properties with filters
+GET http://localhost:8000/api/properties?property_type=house&min_price=500000&city=Austin
+
+###
+
+### Get a specific property
+GET http://localhost:8000/api/properties/1
+
+###
+
+### Create a new property
+POST http://localhost:8000/api/properties
+Content-Type: application/json
+
+{
+    "title": "Beautiful Beach House",
+    "description": "Stunning oceanfront property with private beach access and modern amenities.",
+    "price": 890000.00,
+    "address": "123 Ocean Drive",
+    "city": "Malibu",
+    "state": "CA",
+    "zip_code": "90265",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "square_feet": 2200,
+    "property_type": "house",
+    "status": "available",
+    "listing_date": "2024-02-01"
+}
+
+###
+
+### Update a property (partial update)
+PATCH http://localhost:8000/api/properties/1
+Content-Type: application/json
+
+{
+    "price": 475000.00,
+    "status": "pending"
+}
+
+###
+
+### Update a property (full update)
+PUT http://localhost:8000/api/properties/1
+Content-Type: application/json
+
+{
+    "title": "Updated Modern Downtown Condo",
+    "description": "Recently renovated 2-bedroom condo in the heart of downtown with city views.",
+    "price": 475000.00,
+    "address": "123 Main Street, Apt 15B",
+    "city": "New York",
+    "state": "NY",
+    "zip_code": "10001",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "square_feet": 1200,
+    "property_type": "condo",
+    "status": "available",
+    "listing_date": "2024-01-15"
+}
+
+###
+
+### Delete a property
+DELETE http://localhost:8000/api/properties/1
+
+###
+
+### Test validation errors (missing required fields)
+POST http://localhost:8000/api/properties
+Content-Type: application/json
+
+{
+    "title": "Incomplete Property"
+}
+
+###
